@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X, Sparkles, Search } from "lucide-react";
 import AccentSwitcher from "./AccentSwitcher";
 import Logo from "./Logo";
@@ -122,14 +123,14 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-4 xl:gap-6 px-5 xl:px-6 py-2 rounded-full glass-card border border-graphite/50 shadow-inner shrink-0">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               className="text-[10px] xl:text-[11px] font-mono tracking-wider text-cream-dark/70 hover:text-cream transition-colors duration-200 uppercase relative py-1 group whitespace-nowrap"
             >
               {link.name}
               <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-gold-muted to-cream transition-all duration-300 group-hover:w-full"></span>
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -190,14 +191,14 @@ export default function Header() {
         >
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-xs font-mono tracking-wider text-cream-dark/90 hover:text-gold-muted transition-colors duration-200 uppercase py-1.5 border-b border-graphite/30"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             <a
               href="#contact"

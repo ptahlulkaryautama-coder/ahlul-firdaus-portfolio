@@ -7,13 +7,14 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
 
-    // Custom query parameters
-    const title = searchParams.get("title") || "Ahlul Firdaus";
-    const subtitle =
+    // Custom query parameters with maximum length constraints
+    const title = (searchParams.get("title") || "Ahlul Firdaus").slice(0, 120);
+    const subtitle = (
       searchParams.get("subtitle") ||
-      "Digital Systems Architect & Founder";
-    const category = searchParams.get("category") || "SYSTEMS ARCHITECTURE";
-    const tag = searchParams.get("tag") || "PORTFOLIO & CASE STUDIES";
+      "Digital Systems Architect & Founder"
+    ).slice(0, 180);
+    const category = (searchParams.get("category") || "SYSTEMS ARCHITECTURE").slice(0, 50);
+    const tag = (searchParams.get("tag") || "PORTFOLIO & CASE STUDIES").slice(0, 50);
 
     return new ImageResponse(
       (
@@ -208,8 +209,8 @@ export async function GET(request: NextRequest) {
       }
     );
   } catch (e: unknown) {
-    const errorMsg = e instanceof Error ? e.message : "Unknown error";
-    return new Response(`Failed to generate OG image: ${errorMsg}`, {
+    console.error("Failed to generate OG image:", e instanceof Error ? e.name : "UnknownError");
+    return new Response("Failed to generate OG image.", {
       status: 500,
     });
   }

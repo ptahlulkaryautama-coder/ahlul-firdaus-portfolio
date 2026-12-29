@@ -10,6 +10,7 @@ export default function Contact() {
     email: "",
     scope: "systems",
     message: "",
+    _honey: "",
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,7 +56,7 @@ export default function Contact() {
       if (res.ok) {
         setConsoleLogs((prev) => [...prev, "✔ Message sent successfully. Status 200 OK."]);
         setSubmitSuccess(true);
-        setFormData({ name: "", email: "", scope: "systems", message: "" });
+        setFormData({ name: "", email: "", scope: "systems", message: "", _honey: "" });
       } else {
         const data = await res.json();
         setConsoleLogs((prev) => [...prev, `✖ Message error: ${data.error || "Unknown error. Please retry."}`]);
@@ -96,6 +97,17 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="lg:col-span-7 glass-card p-6 md:p-8 rounded-2xl border border-graphite/60 shadow-2xl">
             <form onSubmit={executeSubmit} className="space-y-6">
+              {/* Honeypot anti-spam field */}
+              <input
+                type="text"
+                name="_honey"
+                value={formData._honey}
+                onChange={handleInputChange}
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: "none" }}
+                aria-hidden="true"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 
                 {/* Name */}

@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+// Content Security Policy in Report-Only mode to validate compatibility
+// before switching to enforcing Content-Security-Policy
+const cspReportOnly = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+  "style-src 'self' 'unsafe-inline' https:",
+  "img-src 'self' blob: data: https:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https:",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
@@ -38,6 +52,10 @@ const nextConfig: NextConfig = {
             key: "X-XSS-Protection",
             value: "1; mode=block",
           },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: cspReportOnly,
+          },
         ],
       },
     ];
@@ -45,4 +63,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
