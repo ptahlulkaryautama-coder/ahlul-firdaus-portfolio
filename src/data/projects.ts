@@ -26,6 +26,65 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "akaru-marine",
+    name: "AKARU MARINE — B2B Marine & Industrial Procurement Platform",
+    category: "B2B Marine & Industrial Procurement",
+    oneLiner: "Official B2B marine supply and industrial procurement platform for PT. Ahlul Karya Utama in Batam, featuring a 92-SKU structured catalog, 2-stage PostgreSQL-backed RFQ portal, dual automated Resend emails, and enterprise security hardening.",
+    problem: "Commercial shipyards, vessel operators, and industrial contractors in Batam often source marine spares and equipment across scattered emails, chat messages, and inconsistent spreadsheets. Missing IMPA/ISSA references, unstandardized OEM part numbers, and ad-hoc requests for unlisted items or technical certificates create quoting delays and manual back-and-forth.\n\nMeanwhile, public-facing B2B RFQ endpoints face continuous automated vulnerability probes, spam bots, and scraping attempts that require production-grade defense without adding friction for legitimate maritime buyers.",
+    problemSnippet: "Shipyard and vessel procurement teams often rely on unstructured emails, chat threads, and manual spreadsheets to source multi-category marine spares and industrial equipment.",
+    builtSnippet: "A production B2B procurement platform with a 92-SKU catalog across 10 categories, 2-stage RFQ basket workflow, Neon PostgreSQL + Prisma transactions, dual Resend emails, and defense-in-depth security.",
+    challenge: "Designing a fast, structured procurement interface for maritime buyers (shipyards, vessel operators, offshore contractors) while guaranteeing atomic RFQ data integrity in PostgreSQL, reliable dual email notifications, and production-grade abuse/scanner protection on serverless infrastructure.",
+    solution: "Built a full-stack Next.js 16 App Router platform for PT. Ahlul Karya Utama (Batam, Riau Islands, Indonesia) combining three core systems:\n\n1. B2B Catalog & Basket Builder: 92 products across 10 marine and industrial categories with 4-column Grid view, Compact List view, division filter, and persistent RFQ Basket Builder.\n2. 2-Stage Transactional RFQ Portal: Captures itemized line items (IMPA/ISSA codes & OEM part numbers) plus Section 4 for unlisted items and technical certificate requirements, committed atomically via prisma.$transaction on Neon PostgreSQL with dual automated Resend emails (internal procurement alert to procurement@akarumarine.com + buyer confirmation receipt).\n3. Enterprise Security Hardening: CSP/HSTS/COOP/CORP headers, Next.js 16 anti-scanner proxy, Origin/CSRF check, anti-bot fill timing, 3-tier PostgreSQL rate limiting (IP, email, global quota), and Cloudflare DNSSEC + DMARC.",
+    status: "Live Product",
+    statusBadge: "Live Product",
+    evidenceLabel: "Public Live Product",
+    context: "Official corporate procurement platform operated by PT. Ahlul Karya Utama (Batam, Riau Islands, Indonesia) serving commercial shipyards, maritime operators, and industrial buyers.",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Prisma 6",
+      "Neon PostgreSQL",
+      "Resend",
+      "Cloudflare",
+      "Vercel"
+    ],
+    duration: "Live Production Platform · 2026",
+    role: "Founder, System Architecture, UI/UX Direction & Full-Stack Development",
+    images: [
+      "/images/projects/akaru-marine/akarumarine-thumbnail-dark.jpg",
+      "/images/projects/akaru-marine/akarumarine-thumbnail-editorial.jpg",
+      "/images/projects/akaru-marine/og-akaru-marine.jpg"
+    ],
+    liveUrl: "https://akarumarine.com",
+    longDescription: "AKARU MARINE (Batam Marine Supply) is the official B2B marine and industrial procurement platform operated by PT. Ahlul Karya Utama in Batam, Riau Islands, Indonesia.\n\nThe platform organizes 92 marine and industrial products across 10 specialized categories—Marine Spare Parts, Deck Equipment & Rigging, LSA/FFE Safety, Navigation & Communication, JIS/DIN/ANSI Valves & Piping, Pumps & Machinery, Electrical & Instrumentation, Welding & Fabrication, Marine Coatings & Chemicals, and Ship Chandling & Provisions—allowing buyers to inspect specs in 4-column Grid or Compact List views, filter by division, and build an RFQ basket.\n\nIts 2-stage RFQ portal links directly to a Neon PostgreSQL database modeled with Prisma 6 (ProductCategory, Product, Customer, CustomerContact, RFQ, RFQLineItem, RFQStatusHistory, and RateLimitEntry). Every submission executes inside an atomic prisma.$transaction and dispatches dual transactional emails via Resend (internal RFQ notification to procurement@akarumarine.com and formal confirmation to the buyer) behind layered Cloudflare, proxy, and API security controls.",
+    keyDeliverables: [
+      "B2B catalog of 92 marine & industrial products across 10 categories (Marine Spare Parts, Deck/Rigging, LSA/FFE, Navigation, JIS/DIN/ANSI Valves, Pumps, Electrical, Welding, Marine Coatings, Ship Chandling)",
+      "Dual catalog browsing modes: 4-column Grid view & high-density Compact List view",
+      "Interactive Division Filter and persistent RFQ Basket Builder",
+      "2-Stage RFQ Portal with itemized line items (IMPA/ISSA code & OEM Part Number fields)",
+      "Section 4 RFQ scope for unlisted items, technical specifications & certificate requirements",
+      "Relational Neon PostgreSQL schema via Prisma 6 (Customer, CustomerContact, RFQ, RFQLineItem, RFQStatusHistory)",
+      "Atomic prisma.$transaction execution generating verified RFQ-AKM-* tracking codes",
+      "Dual automated Resend emails: internal alert to procurement@akarumarine.com + buyer confirmation",
+      "Enterprise HTTP security headers (CSP, HSTS preload, COOP, CORP, X-Frame-Options: DENY)",
+      "Next.js 16 anti-scanner proxy blocking automated exploit probes, TRACE/TRACK/CONNECT & scanner UAs",
+      "Strict Origin/CSRF verification, 500 KB stream cap, honeypot & 1.5s anti-bot fill timing guard",
+      "3-tier PostgreSQL serverless rate limiting (IP, email, global quota) with salted SHA-256 IP hashing",
+      "Cloudflare DNSSEC and DMARC domain authentication"
+    ],
+    keyDecisions: [
+      "Strict data integrity — No fabricated registration numbers, fake certifications, or unverified claims; every SKU and image type is explicitly classified.",
+      "Dual Grid & Compact List views — Supports both visual equipment discovery and fast line-item scanning by technical superintendents.",
+      "Itemized IMPA/ISSA + Section 4 flexibility — Pairs structured catalog line items with an open section for unlisted parts and required mill/class certificates.",
+      "Atomic database commit before confirmation — POST /api/rfq wraps customer upsert, RFQ header, line items, and status history inside prisma.$transaction.",
+      "Serverless-safe 3-tier PostgreSQL rate limiting — Enforces IP, email, and global hourly quotas with fail-closed 64-hex salt validation in production.",
+      "Defense-in-depth edge-to-API hardening — Combines Cloudflare DNSSEC/DMARC, Next.js 16 proxy probe filtering, strict CSP/HSTS/COOP/CORP headers, and Origin/CSRF validation."
+    ],
+    outcome: "Launched in production at akarumarine.com for PT. Ahlul Karya Utama (Batam, Riau Islands, Indonesia), providing commercial shipyards and maritime buyers with a structured 92-SKU catalog, transactional PostgreSQL-backed RFQ desk, automated dual email confirmation, and enterprise-grade web security."
+  },
+  {
     id: "tamino",
     name: "Tamino — F&B Point of Sale & Operations System",
     category: "F&B Operations & Point of Sale",
@@ -53,7 +112,7 @@ export const projects: Project[] = [
     duration: "Independent Product · 2026",
     role: "Product Concept, Operational Workflow Design, UI/UX Direction & AI-Assisted Development",
     images: ["/Image/project/tamino/tamino-portfolio-thumbnail.png"],
-    liveUrl: "https://custom-fnb-pos-system-desktop.vercel.app/",
+    liveUrl: "https://tamino.ahlulfirdaus.com",
     githubUrl: "https://github.com/ahlul-firdaus/custom-fnb-pos-system-desktop",
     longDescription: "Tamino is a desktop-first point-of-sale and operational management system designed for cafés, restaurants, bakeries, and other small F&B businesses. It brings order processing, payments, menu management, inventory monitoring, transaction records, staff roles, and business reporting into one clear operational workspace.\n\nThe product focuses on helping owners and frontline teams run daily operations with less complexity while keeping essential business information visible and actionable.",
     keyDeliverables: [

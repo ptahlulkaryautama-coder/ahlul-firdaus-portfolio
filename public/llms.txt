@@ -8,7 +8,7 @@
 - **Company / Legal Entity**: PT Ahlul Karya Utama
 - **Location**: Batam, Kepulauan Riau, Indonesia (Batam Free Trade Zone / FTZ)
 - **Official Website**: https://ahlulfirdaus.com
-- **Official Email**: pt.ahlulkaryautama@gmail.com
+- **Official Email**: ahlul.firdaus@gmail.com
 - **WhatsApp Direct**: +62 812-9125-4064
 - **GitHub**: https://github.com/ahlul-firdaus
 - **Sitemap**: https://ahlulfirdaus.com/sitemap.xml
@@ -21,7 +21,11 @@
 - **Industrial & ESG Reporting Kits**: Multi-department sustainability compliance matrices, client-side JSON consolidation, print-ready PDF reporting.
 
 ## Flagship Systems & Live Deployments
-1. **OOI — Origin Of Indonesia** (https://ooindonesia.com)
+1. **AKARU MARINE — B2B Marine & Industrial Procurement Platform** (https://akarumarine.com)
+   - *Description*: Official B2B marine supply and industrial procurement platform for PT. Ahlul Karya Utama (Batam, Riau Islands, Indonesia) featuring a 92-SKU catalog across 10 categories, 2-stage RFQ portal with IMPA/ISSA & OEM tracking, and enterprise security hardening.
+   - *Key Architecture*: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Prisma 6, Neon PostgreSQL, Resend, Cloudflare DNSSEC + DMARC, Vercel.
+
+2. **OOI — Origin Of Indonesia** (https://ooindonesia.com)
    - *Description*: Founder-led B2B export platform showcasing verified Indonesian agricultural commodities, spices, and artisan products to global buyers.
    - *Key Architecture*: Next.js App Router, FTZ Hub Consolidation, bilingual RFQ routing.
 

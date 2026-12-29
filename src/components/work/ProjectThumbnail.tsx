@@ -12,6 +12,20 @@ interface ProjectThumbnailProps {
 
 export default function ProjectThumbnail({ projectId }: ProjectThumbnailProps) {
   switch (projectId) {
+    case "akaru-marine":
+      return (
+        <div className="w-full h-44 rounded-xl border border-sky-500/30 relative overflow-hidden bg-[#071324] group-hover:border-amber-400/60 transition-colors">
+          <Image
+            src="/images/projects/akaru-marine/akarumarine-thumbnail-dark.jpg"
+            alt="AKARU MARINE B2B marine and industrial procurement platform showing 92-SKU catalog and mobile RFQ workflow"
+            fill
+            unoptimized
+            className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
+          />
+        </div>
+      );
+
     case "tamino":
       return (
         <div className="w-full h-44 rounded-xl border border-[#16735B]/40 relative overflow-hidden bg-[#17201C] group-hover:border-emerald-500/50 transition-colors">

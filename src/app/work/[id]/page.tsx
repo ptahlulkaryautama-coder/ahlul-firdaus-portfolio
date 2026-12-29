@@ -11,6 +11,7 @@ import AlIkhlasDemo from "../../../components/work/AlIkhlasDemo";
 import CorumDemo from "../../../components/work/CorumDemo";
 import SakkuDemo from "../../../components/work/SakkuDemo";
 import TaminoDemo from "../../../components/work/TaminoDemo";
+import AkaruMarineDemo from "../../../components/work/AkaruMarineDemo";
 import ArchitectureDiagram from "../../../components/work/ArchitectureDiagram";
 import ProjectGallery from "../../../components/work/ProjectGallery";
 import AccessArchitectureFlow from "../../../components/work/AccessArchitectureFlow";
@@ -47,6 +48,39 @@ export async function generateMetadata({ params }: PageProps) {
   if (!project) {
     return {
       title: "Project Not Found | Ahlul Firdaus",
+    };
+  }
+
+  if (id === "akaru-marine") {
+    const ogImage = "/images/projects/akaru-marine/og-akaru-marine.jpg";
+    return {
+      title: "AKARU MARINE — B2B Marine & Industrial Procurement Platform | Case Study | Ahlul Firdaus",
+      description:
+        "Official B2B marine supply and industrial procurement platform for PT. Ahlul Karya Utama (Batam), featuring a 92-SKU structured catalog, 2-stage Neon PostgreSQL + Prisma RFQ portal, dual Resend emails, and enterprise security hardening.",
+      alternates: {
+        canonical: "https://www.ahlulfirdaus.com/work/akaru-marine",
+      },
+      openGraph: {
+        title: "AKARU MARINE — B2B Marine & Industrial Procurement Platform | Case Study | Ahlul Firdaus",
+        description:
+          "Official B2B marine supply and industrial procurement platform for PT. Ahlul Karya Utama (Batam), featuring a 92-SKU structured catalog, 2-stage Neon PostgreSQL + Prisma RFQ portal, dual Resend emails, and enterprise security hardening.",
+        url: "https://www.ahlulfirdaus.com/work/akaru-marine",
+        images: [
+          {
+            url: ogImage,
+            width: 1200,
+            height: 630,
+            alt: "AKARU MARINE — B2B Marine & Industrial Procurement Platform",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: "AKARU MARINE — B2B Marine & Industrial Procurement Platform | Case Study | Ahlul Firdaus",
+        description:
+          "Official B2B marine supply and industrial procurement platform for PT. Ahlul Karya Utama (Batam), featuring a 92-SKU structured catalog, 2-stage Neon PostgreSQL + Prisma RFQ portal, dual Resend emails, and enterprise security hardening.",
+        images: [ogImage],
+      },
     };
   }
 
@@ -208,7 +242,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </p>
               <div className="pt-2">
                 <a
-                  href="https://custom-fnb-pos-system-desktop.vercel.app/"
+                  href="https://tamino.ahlulfirdaus.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm font-sans transition-all shadow-lg shadow-emerald-500/20"
@@ -219,9 +253,24 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
             </div>
           ) : (
-            <p className="text-lg sm:text-xl text-slate-300 max-w-3xl leading-relaxed">
-              {project.oneLiner}
-            </p>
+            <div className="space-y-4">
+              <p className="text-lg sm:text-xl text-slate-300 max-w-3xl leading-relaxed">
+                {project.oneLiner}
+              </p>
+              {project.id === "akaru-marine" && project.liveUrl && (
+                <div className="pt-2">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm font-sans transition-all shadow-lg shadow-amber-500/20"
+                  >
+                    <span>Visit Live Platform (akarumarine.com)</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
+            </div>
           )}
 
           {/* Quick Info Grid */}
@@ -250,7 +299,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </span>
               <span className="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-teal-400" />
-                {project.id === "tamino" ? "Food & Beverage Operations" : project.category.split(" ")[0]}
+                {project.id === "akaru-marine"
+                  ? "Marine & Industrial Procurement"
+                  : project.id === "tamino"
+                  ? "Food & Beverage Operations"
+                  : project.category.split(" ")[0]}
               </span>
             </div>
             <div>
@@ -271,6 +324,120 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           projectName={project.name}
           images={project.images || []}
         />
+
+        {/* 3-Pillar Production Architecture for AKARU MARINE */}
+        {project.id === "akaru-marine" && (
+          <section className="mb-16">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-sky-400 font-bold block mb-1">
+                  Production B2B Architecture
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                  <span>3-Pillar Maritime Procurement &amp; Security Stack</span>
+                </h2>
+              </div>
+              <span className="text-xs font-mono text-amber-300 bg-slate-900 border border-amber-500/30 px-3 py-1 rounded-full">
+                PT. Ahlul Karya Utama · Batam
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Pillar 1 */}
+              <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-sky-500/40 transition-colors">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono text-sky-400 font-bold uppercase bg-sky-950/60 px-2.5 py-1 rounded-full border border-sky-500/30">
+                    Pillar 01 // Catalog
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white">B2B Catalog &amp; Basket</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Structured discovery across 92 marine and industrial products organized in 10 specialized categories.
+                </p>
+                <ul className="space-y-2 text-xs text-slate-300 font-mono">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    <span>10 Maritime &amp; Industrial Categories</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    <span>4-Column Grid &amp; Compact List View</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    <span>Division Filter &amp; Spec Modals</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    <span>Persistent RFQ Basket Builder</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Pillar 2 */}
+              <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-amber-500/40 transition-colors">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono text-amber-400 font-bold uppercase bg-amber-950/60 px-2.5 py-1 rounded-full border border-amber-500/30">
+                    Pillar 02 // Transactional RFQ
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white">2-Stage Transactional RFQ</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Atomic Prisma 6 transactions on Neon PostgreSQL paired with dual automated Resend notifications.
+                </p>
+                <ul className="space-y-2 text-xs text-slate-300 font-mono">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span>IMPA/ISSA &amp; OEM Part No. Line Items</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span>Section 4 Unlisted Items &amp; Certs</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span>Atomic prisma.$transaction Commit</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span>Dual Resend Alerts &amp; Buyer Receipts</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Pillar 3 */}
+              <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-emerald-500/40 transition-colors">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono text-emerald-400 font-bold uppercase bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                    Pillar 03 // Hardening
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white">Enterprise Security Hardening</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Defense-in-depth spanning edge DNSSEC/DMARC, Next.js 16 proxy filters, and PostgreSQL rate limits.
+                </p>
+                <ul className="space-y-2 text-xs text-slate-300 font-mono">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>CSP, HSTS Preload, COOP &amp; CORP</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>Anti-Scanner Proxy &amp; Origin/CSRF</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>1.5s Anti-Bot Fill Timing Guard</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>3-Tier PostgreSQL Rate Limiting &amp; DNSSEC</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* 3-Tier Access Architecture Explanatory Section for CGV10 */}
         {project.id === "cgv10" && (
@@ -564,6 +731,21 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
           <ArchitectureDiagram projectId={project.id} />
         </section>
+
+        {project.id === "akaru-marine" && (
+          <section className="mb-16">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-bold text-cream flex items-center gap-2">
+                <Terminal className="w-5 h-5 text-sky-400" />
+                Interactive B2B Catalog, 2-Stage RFQ &amp; Security Explorer
+              </h2>
+              <span className="text-xs font-mono text-sky-300 glass-badge px-2.5 py-1 rounded-full font-bold">
+                Live Production Platform
+              </span>
+            </div>
+            <AkaruMarineDemo />
+          </section>
+        )}
 
         {/* Dynamic Interactive Demo Preview section */}
         {project.id === "cgv10" && (
@@ -960,7 +1142,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
                 <div className="pt-6 border-t border-slate-800 space-y-3">
                   <a
-                    href="https://custom-fnb-pos-system-desktop.vercel.app/"
+                    href="https://tamino.ahlulfirdaus.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-3 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20"
@@ -1099,6 +1281,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
 
               <div className="pt-6 border-t border-slate-800 space-y-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20"
+                  >
+                    <span>Visit Live Website</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
                 <Link
                   href="/#contact"
                   className="w-full py-3 px-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-teal-500/20"

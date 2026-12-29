@@ -9,7 +9,9 @@ interface ArchitectureDiagramProps {
 
 export default function ArchitectureDiagram({ projectId }: ArchitectureDiagramProps) {
   const presetKey: ProjectPreset =
-    projectId === "tamino"
+    projectId === "akaru-marine"
+      ? "akaru-marine"
+      : projectId === "tamino"
       ? "tamino"
       : projectId === "ooi"
       ? "ooi"

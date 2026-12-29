@@ -92,7 +92,12 @@ CORE COMPETENCIES
 ==================================================
 KEY SYSTEMS & PROJECTS
 ==================================================
-0. Tamino (Status: Interactive MVP — Phase 1 Demo)
+0. AKARU MARINE — B2B Marine & Industrial Procurement Platform (Status: Live Product — akarumarine.com)
+   • Official B2B procurement platform for PT. Ahlul Karya Utama (Batam, Riau Islands, Indonesia).
+   • 92-SKU catalog across 10 categories, 2-stage RFQ portal with Neon PostgreSQL + Prisma 6 transactions, dual Resend emails, and enterprise security hardening.
+   • Tech Stack: Next.js 16, React 19, TypeScript, Tailwind CSS v4, Prisma 6, Neon PostgreSQL, Resend, Cloudflare, Vercel.
+
+1. Tamino (Status: Interactive MVP — Phase 1 Demo)
    • Desktop-first F&B operating system connecting POS transactions, inventory monitoring, staff roles, payments, and business reporting.
    • Operational workflow connecting cashier execution, inventory control, and management decision support.
    • Tech Stack: React, TypeScript, Tailwind CSS, LocalStorage, Vercel.
@@ -385,8 +390,15 @@ Operational Systems Builder with 15+ years of practical leadership across manufa
                 >
                   {[
                     {
+                      name: "AKARU MARINE — B2B Marine & Industrial Procurement Platform",
+                      tag: "B2B Marine & Industrial Procurement — akarumarine.com",
+                      desc: "Official B2B marine supply and procurement platform for PT. Ahlul Karya Utama (Batam) featuring a 92-SKU catalog across 10 categories, 2-stage Neon PostgreSQL + Prisma 6 RFQ portal, dual Resend emails, and enterprise security hardening.",
+                      stack: ["Next.js 16", "React 19", "TypeScript", "Prisma 6", "Neon PostgreSQL", "Resend", "Cloudflare"],
+                      badge: "Live Product"
+                    },
+                    {
                       name: "Tamino — F&B Point of Sale & Operations System",
-                      tag: "F&B Operations & Point of Sale — custom-fnb-pos-system-desktop.vercel.app",
+                      tag: "F&B Operations & Point of Sale — tamino.ahlulfirdaus.com",
                       desc: "A desktop-first F&B operating system connecting point-of-sale transactions, inventory monitoring, staff roles, payments, and business reporting in one focused workspace.",
                       stack: ["React", "TypeScript", "Tailwind CSS", "LocalStorage", "Vercel"],
                       badge: "Interactive MVP — Phase 1 Demo"

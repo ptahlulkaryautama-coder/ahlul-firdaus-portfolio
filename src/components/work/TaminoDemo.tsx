@@ -54,7 +54,7 @@ export default function TaminoDemo() {
         </div>
 
         <a
-          href="https://custom-fnb-pos-system-desktop.vercel.app/"
+          href="https://tamino.ahlulfirdaus.com"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs font-mono transition-all shadow-lg shadow-emerald-500/20 shrink-0 group"

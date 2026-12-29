@@ -24,7 +24,7 @@ import {
   TrendingUp
 } from "lucide-react";
 
-export type ProjectPreset = "tamino" | "ooi" | "cgv10" | "oneecos" | "corum" | "sakku" | "masjid-al-ikhlas";
+export type ProjectPreset = "akaru-marine" | "tamino" | "ooi" | "cgv10" | "oneecos" | "corum" | "sakku" | "masjid-al-ikhlas";
 
 interface NodeData {
   id: string;
@@ -58,6 +58,134 @@ interface PresetConfig {
 }
 
 const presets: Record<ProjectPreset, PresetConfig> = {
+  "akaru-marine": {
+    title: "AKARU MARINE — B2B Procurement & Security Architecture",
+    subtitle: "Edge Defense, 92-SKU Catalog, Hardened RFQ API, Neon PostgreSQL & Dual Resend Desk",
+    badgeText: "Marine & Industrial RFQ",
+    badgeColor: "sky",
+    description:
+      "Production B2B marine procurement pipeline for PT. Ahlul Karya Utama (Batam): Edge & Anti-Scanner Proxy → 92-SKU Catalog & 2-Stage RFQ UI → Hardened API Gateway → Atomic Neon PostgreSQL + Prisma 6 → Dual Resend Email Desk.",
+    nodes: [
+      {
+        id: "edge_security",
+        name: "Edge & Anti-Scanner Proxy",
+        subtitle: "Cloudflare DNSSEC + Next.js 16 Proxy",
+        category: "Gateway",
+        icon: <ShieldCheck className="w-5 h-5 text-emerald-400" />,
+        status: "Verified",
+        description:
+          "Enforces DNSSEC + DMARC at Cloudflare, strict CSP/HSTS/COOP/CORP headers, and Next.js 16 proxy interception blocking disallowed methods, 21 exploit probe paths, and 17 vulnerability scanners.",
+        specs: [
+          { label: "Headers", value: "CSP, HSTS Preload, COOP, CORP" },
+          { label: "Proxy Filter", value: "21 Probe Paths + 17 Scanners" },
+          { label: "Domain Auth", value: "Cloudflare DNSSEC + DMARC" }
+        ],
+        connections: ["catalog_rfq_ui"]
+      },
+      {
+        id: "catalog_rfq_ui",
+        name: "92-SKU Catalog & 2-Stage RFQ UI",
+        subtitle: "Next.js 16 App Router + React 19",
+        category: "Client",
+        icon: <Ship className="w-5 h-5 text-sky-400" />,
+        status: "Active",
+        description:
+          "Serves 92 marine & industrial SKUs across 10 categories with 4-column Grid, Compact List view, Division Filter, RFQ Basket Builder, IMPA/ISSA + OEM fields, and Section 4 unlisted items & technical certificates.",
+        specs: [
+          { label: "Catalog Scope", value: "92 SKUs across 10 Categories" },
+          { label: "View Modes", value: "4-Col Grid & Compact List" },
+          { label: "RFQ Portal", value: "2-Stage + Section 4 Unlisted" }
+        ],
+        connections: ["rfq_api_guard"]
+      },
+      {
+        id: "rfq_api_guard",
+        name: "Hardened RFQ API Gateway",
+        subtitle: "POST /api/rfq · Defense-in-Depth",
+        category: "Logic",
+        icon: <Cpu className="w-5 h-5 text-amber-400" />,
+        status: "Idle",
+        description:
+          "Validates payloads under a 500 KB stream cap, verifies Origin/CSRF and honeypot, enforces 1.5s minimum human fill timing, hashes client IPs with a 64-hex SHA-256 salt, and checks 3-tier PostgreSQL rate limits.",
+        specs: [
+          { label: "Anti-Abuse", value: "Origin/CSRF + 1.5s Fill Timing" },
+          { label: "Rate Tiers", value: "10/10m IP · 5/60m Email · 120/60m" },
+          { label: "Validation", value: "Zod Schema + 500 KB Cap" }
+        ],
+        connections: ["neon_postgres"]
+      },
+      {
+        id: "neon_postgres",
+        name: "Neon PostgreSQL + Prisma 6",
+        subtitle: "Atomic Transactional Ledger",
+        category: "Database",
+        icon: <Database className="w-5 h-5 text-cyan-400" />,
+        status: "Idle",
+        description:
+          "Commits Customer, CustomerContact, RFQ (RFQ-AKM-*), RFQLineItem, RFQStatusHistory, and RateLimitEntry inside an atomic prisma.$transaction before confirming submission.",
+        specs: [
+          { label: "Execution", value: "Atomic prisma.$transaction" },
+          { label: "Models", value: "Customer, RFQ, LineItem, Audit" },
+          { label: "Tracking", value: "RFQ-AKM-YYYYMMDD-XXXXXX" }
+        ],
+        connections: ["resend_desk"]
+      },
+      {
+        id: "resend_desk",
+        name: "Dual Transactional Email Desk",
+        subtitle: "Resend API · Verified Domain",
+        category: "External",
+        icon: <Globe className="w-5 h-5 text-emerald-400" />,
+        status: "Idle",
+        description:
+          "Dispatches two structured HTML/text emails via Resend: an internal procurement alert to procurement@akarumarine.com (with buyer Reply-To) and a formal confirmation receipt to the buyer.",
+        specs: [
+          { label: "Internal Alert", value: "procurement@akarumarine.com" },
+          { label: "Buyer Receipt", value: "Automated Confirmation Email" },
+          { label: "Sanitization", value: "HTML-Escaped & Header-Safe" }
+        ],
+        connections: []
+      }
+    ],
+    simulationSteps: [
+      {
+        step: 1,
+        title: "1. Edge Proxy & Catalog Basket Selection",
+        activeNodes: ["edge_security", "catalog_rfq_ui"],
+        activeConnections: [["edge_security", "catalog_rfq_ui"]],
+        logMessage:
+          "EDGE_PROXY -> Request cleared Cloudflare DNSSEC + CSP/HSTS + anti-scanner proxy. Buyer added Engine Oil Filters (CAT01-01) & JIS Valve to RFQ Basket.",
+        status: "INITIALIZING"
+      },
+      {
+        step: 2,
+        title: "2. 2-Stage RFQ Submission & API Security Guard",
+        activeNodes: ["catalog_rfq_ui", "rfq_api_guard"],
+        activeConnections: [["catalog_rfq_ui", "rfq_api_guard"]],
+        logMessage:
+          "RFQ_API_GUARD -> Origin/CSRF verified, 1.5s fill timing passed, Zod validated IMPA/ISSA + Section 4 unlisted certificates. 3-tier PostgreSQL rate limits OK.",
+        status: "PROCESSING"
+      },
+      {
+        step: 3,
+        title: "3. Atomic Neon PostgreSQL Transaction",
+        activeNodes: ["rfq_api_guard", "neon_postgres"],
+        activeConnections: [["rfq_api_guard", "neon_postgres"]],
+        logMessage:
+          "PRISMA_TX -> Atomic transaction committed Customer, Contact, RFQ-AKM-20261210-A4F9C2, LineItems, and SUBMITTED status history to Neon PostgreSQL.",
+        status: "PROCESSING"
+      },
+      {
+        step: 4,
+        title: "4. Dual Automated Resend Dispatch",
+        activeNodes: ["neon_postgres", "resend_desk"],
+        activeConnections: [["neon_postgres", "resend_desk"]],
+        logMessage:
+          "RESEND_DESK -> Dispatched procurement alert to procurement@akarumarine.com (buyer Reply-To) + formal confirmation receipt to buyer.",
+        status: "SUCCESS"
+      }
+    ]
+  },
   tamino: {
     title: "Tamino F&B Operating System Architecture",
     subtitle: "Connected POS Workspace, Transaction Engine, Inventory Control & Business Insights",
@@ -979,7 +1107,7 @@ export default function ArchitectureVisualizer({
 
         {/* Preset Switcher Tabs */}
         <div className="flex flex-wrap items-center gap-2 bg-black/60 p-1.5 rounded-2xl border border-graphite/60 self-start lg:self-center">
-          {(["tamino", "ooi", "cgv10", "oneecos", "corum", "sakku"] as ProjectPreset[]).map((key) => {
+          {(["akaru-marine", "tamino", "ooi", "cgv10", "oneecos", "corum", "sakku"] as ProjectPreset[]).map((key) => {
             const presetInfo = presets[key];
             const isActive = activePresetKey === key;
             return (
@@ -992,6 +1120,7 @@ export default function ArchitectureVisualizer({
                     : "text-cream-dark/70 hover:text-cream hover:bg-graphite/40"
                 }`}
               >
+                {key === "akaru-marine" && <Ship className="w-3.5 h-3.5" />}
                 {key === "tamino" && <Store className="w-3.5 h-3.5" />}
                 {key === "ooi" && <ShieldCheck className="w-3.5 h-3.5" />}
                 {key === "cgv10" && <Layers className="w-3.5 h-3.5" />}

@@ -39,6 +39,32 @@ export default function ProjectGallery({
 
   // Define structured gallery items for projects
   const getGalleryItems = (): GalleryItem[] => {
+    if (projectId === "akaru-marine") {
+      return [
+        {
+          src: "/images/projects/akaru-marine/akarumarine-thumbnail-dark.jpg",
+          title: "AKARU MARINE — B2B Procurement Platform Showcase",
+          badge: "Desktop & Mobile UI (Dark)",
+          alt: "AKARU MARINE B2B marine and industrial procurement platform showing desktop catalog and mobile RFQ form",
+          isPrimary: true,
+        },
+        {
+          src: "/images/projects/akaru-marine/akarumarine-thumbnail-editorial.jpg",
+          title: "AKARU MARINE — B2B Catalog & RFQ Requisition View",
+          badge: "Editorial UI Overview",
+          alt: "AKARU MARINE editorial UI showcase highlighting product catalog grid and RFQ requisition review",
+          isPrimary: false,
+        },
+        {
+          src: "/images/projects/akaru-marine/og-akaru-marine.jpg",
+          title: "AKARU MARINE — Batam Marine Supply Brand Banner",
+          badge: "Official 1200×630 OG Banner",
+          alt: "AKARU MARINE Batam Marine Supply official OpenGraph showcase banner",
+          isPrimary: false,
+        },
+      ];
+    }
+
     if (projectId === "tamino") {
       return [
         {
@@ -252,8 +278,89 @@ export default function ProjectGallery({
         </div>
       )}
 
-      {/* Structured Layout for Tamino */}
-      {projectId === "tamino" ? (
+      {/* Structured Layout for AKARU MARINE */}
+      {projectId === "akaru-marine" ? (
+        <div className="space-y-4">
+          {/* Primary Large Showcase */}
+          {galleryItems[0] && (
+            <div
+              onClick={() => handleOpenModal(0)}
+              className="group relative w-full rounded-2xl overflow-hidden border border-sky-500/30 hover:border-amber-400/60 shadow-2xl bg-[#071324] cursor-zoom-in transition-all duration-300"
+              style={{ aspectRatio: "16/9" }}
+            >
+              <Image
+                src={galleryItems[0].src}
+                alt={galleryItems[0].alt}
+                fill
+                unoptimized
+                priority
+                className="object-cover object-center group-hover:scale-[1.015] transition-transform duration-500"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1100px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
+
+              {/* Top Hover Hint */}
+              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
+                <span className="flex items-center gap-1.5 text-xs font-mono text-white bg-slate-900/90 border border-sky-500/40 px-3 py-1.5 rounded-full shadow-xl backdrop-blur-sm">
+                  <Maximize2 className="w-3.5 h-3.5 text-sky-400" />
+                  Click to View Full HD
+                </span>
+              </div>
+
+              {/* Bottom Label */}
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <span className="font-mono text-xs font-bold text-sky-300 bg-slate-950/90 px-3.5 py-1.5 rounded-full border border-sky-500/40 uppercase tracking-wider shadow-lg backdrop-blur-sm">
+                  {galleryItems[0].title}
+                </span>
+                <span className="hidden sm:inline-block text-[11px] font-mono text-amber-300 bg-slate-900/80 px-2.5 py-1 rounded border border-amber-500/30">
+                  {galleryItems[0].badge}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* Supporting Editorial & OG Banner Visuals */}
+          {galleryItems.length > 1 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {galleryItems.slice(1).map((item, idx) => {
+                const actualIndex = idx + 1;
+                return (
+                  <div
+                    key={actualIndex}
+                    onClick={() => handleOpenModal(actualIndex)}
+                    className="group relative w-full rounded-2xl overflow-hidden border border-slate-800 hover:border-sky-500/50 shadow-xl bg-slate-950 cursor-zoom-in transition-all duration-300"
+                    style={{ aspectRatio: "16/9" }}
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      unoptimized
+                      className="object-cover object-center group-hover:scale-[1.025] transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent opacity-80 group-hover:opacity-50 transition-opacity" />
+
+                    {/* Hover Icon */}
+                    <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <span className="p-1.5 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 flex items-center justify-center shadow-lg">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+
+                    {/* Label */}
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <span className="font-mono text-[10.5px] font-bold text-slate-200 bg-slate-950/90 px-2.5 py-1 rounded-full border border-slate-700 group-hover:border-sky-500/40 uppercase tracking-wider block truncate shadow backdrop-blur-sm">
+                        {item.title}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : projectId === "tamino" ? (
         <div className="space-y-4">
           {galleryItems[0] && (
             <div

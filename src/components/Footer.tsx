@@ -34,7 +34,11 @@ CORE CAPABILITIES
 ==================================================
 SELECTED SYSTEMS & PROJECTS
 ==================================================
-0. Tamino (Status: Interactive MVP — Phase 1 Demo)
+0. AKARU MARINE — B2B Marine & Industrial Procurement Platform (Status: Live Product — akarumarine.com)
+   • Official B2B marine supply & procurement platform for PT. Ahlul Karya Utama (Batam, Riau Islands, Indonesia).
+   • 92-SKU catalog across 10 categories, 2-stage RFQ portal backed by Neon PostgreSQL + Prisma 6, dual Resend emails, and enterprise security hardening.
+
+1. Tamino (Status: Interactive MVP — Phase 1 Demo)
    • Desktop-first F&B operating system connecting POS transactions, inventory monitoring, staff roles, payments, and business reporting.
    • Operational workflow connecting cashier execution, inventory control, and management decision support.
 

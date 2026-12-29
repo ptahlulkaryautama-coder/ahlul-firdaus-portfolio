@@ -10,6 +10,7 @@ import OoiDemo from "./work/OoiDemo";
 import OneEcosDemo from "./work/OneEcosDemo";
 import AlIkhlasDemo from "./work/AlIkhlasDemo";
 import TaminoDemo from "./work/TaminoDemo";
+import AkaruMarineDemo from "./work/AkaruMarineDemo";
 import ProjectThumbnail from "./work/ProjectThumbnail";
 
 export default function SelectedWork() {
@@ -49,6 +50,7 @@ export default function SelectedWork() {
 
   const categories = [
     "All",
+    "B2B Marine & Industrial Procurement",
     "F&B Operations & Point of Sale",
     "Commerce, Export & Sourcing Platform",
     "Civic Tech, Community Operations & Resident Services",
@@ -57,7 +59,7 @@ export default function SelectedWork() {
     "Operational Reporting & Workflow Concept",
     "Privacy-First Personal Finance & Budgeting"
   ];
-  const popularTechs = ["All Stack", "Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PWA", "Recharts"];
+  const popularTechs = ["All Stack", "Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Supabase", "PWA"];
 
   const filteredProjects = projects.filter((p) => {
     const matchesCategory = selectedCategory === "All" || p.category === selectedCategory;
@@ -474,6 +476,16 @@ export default function SelectedWork() {
                     ))}
                   </ul>
                 </div>
+
+                {/* Interactive Demo for AKARU MARINE */}
+                {activeProject.id === "akaru-marine" && (
+                  <div className="space-y-3 pt-6 border-t border-graphite/40">
+                    <h4 className="font-mono text-[10px] text-cream-dark/40 uppercase tracking-wider">
+                      Interactive B2B Catalog, 2-Stage RFQ &amp; Security Explorer
+                    </h4>
+                    <AkaruMarineDemo />
+                  </div>
+                )}
 
                 {/* Interactive Demo for CGV10 */}
                 {activeProject.id === "cgv10" && (
